@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MiniSIEM Security Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>MiniSIEM</h1>
+        <p>Security Monitoring & Threat Detection Platform</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Dashboard Statistics -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <h3>Total Events</h3>
+                <p id="total-events">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Alerts</h3>
+                <p id="total-alerts">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>High Severity</h3>
+                <p id="high-alerts">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Open Alerts</h3>
+                <p id="open-alerts">0</p>
+            </div>
+
+        </section>
+
+
+        <!-- Dashboard Charts -->
+        <section class="charts-container">
+
+            <div class="chart-card">
+                <h2>Alert Severity Distribution</h2>
+                <canvas id="severityChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h2>Security Event Analysis</h2>
+                <canvas id="eventChart"></canvas>
+            </div>
+
+        </section>
+
+
+        <!-- Security Alerts Section -->
+        <section class="section">
+
+            <h2>Security Alerts</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Alert ID</th>
+                            <th>Rule ID</th>
+                            <th>Alert Type</th>
+                            <th>Source IP</th>
+                            <th>Severity</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="alerts-table">
+
+                        <tr>
+                            <td colspan="7">Loading alerts...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Alert Investigation Section -->
+        <section class="section" id="investigation-section">
+
+            <h2>Alert Investigation</h2>
+
+            <div class="investigation-form">
+
+                <input
+                    type="hidden"
+                    id="investigation-alert-id"
+                >
+
+                <label for="assigned-to">
+                    Assigned Analyst
+                </label>
+
+                <input
+                    type="text"
+                    id="assigned-to"
+                    placeholder="Enter analyst name"
+                >
+
+
+                <label for="investigation-notes">
+                    Investigation Notes
+                </label>
+
+                <textarea
+                    id="investigation-notes"
+                    placeholder="Enter investigation findings..."
+                ></textarea>
+
+
+                <label for="resolution-notes">
+                    Resolution Notes
+                </label>
+
+                <textarea
+                    id="resolution-notes"
+                    placeholder="Enter resolution details..."
+                ></textarea>
+
+
+                <label for="investigation-status">
+                    Alert Status
+                </label>
+
+                <select id="investigation-status">
+
+                    <option value="OPEN">OPEN</option>
+
+                    <option value="INVESTIGATING">
+                        INVESTIGATING
+                    </option>
+
+                    <option value="RESOLVED">
+                        RESOLVED
+                    </option>
+
+                </select>
+
+
+                <button onclick="saveInvestigation()">
+                    Save Investigation
+                </button>
+
+                <p id="investigation-message"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Security Events Section -->
+        <section class="section">
+
+            <h2>Security Events</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Event ID</th>
+                            <th>Timestamp</th>
+                            <th>Event Type</th>
+                            <th>Username</th>
+                            <th>Source IP</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="events-table">
+
+                        <tr>
+                            <td colspan="5">Loading events...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Dashboard JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
