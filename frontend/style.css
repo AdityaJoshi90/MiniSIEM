@@ -1,6 +1,6 @@
-/* =================================
-   MiniSIEM - Dashboard Styling
-================================= */
+/* =========================================
+   MiniSIEM - Professional SOC Dashboard
+========================================= */
 
 * {
     margin: 0;
@@ -9,13 +9,15 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: "Segoe UI", Arial, sans-serif;
     background: #f1f5f9;
     color: #1e293b;
     line-height: 1.6;
 }
 
-/* HEADER */
+/* =========================================
+   HEADER
+========================================= */
 
 header {
     background: linear-gradient(135deg, #0f172a, #1e3a5f);
@@ -24,9 +26,19 @@ header {
     border-bottom: 4px solid #2563eb;
 }
 
+.header-content {
+    max-width: 1600px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
 header h1 {
-    font-size: 30px;
-    margin-bottom: 6px;
+    font-size: 32px;
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
 }
 
 header p {
@@ -34,7 +46,53 @@ header p {
     font-size: 14px;
 }
 
-/* MAIN CONTAINER */
+.header-subtitle {
+    display: block;
+    color: #93c5fd;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* MONITORING STATUS */
+
+.monitor-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    font-size: 13px;
+    color: #e2e8f0;
+    white-space: nowrap;
+}
+
+.status-indicator {
+    .status-indicator.running {
+    background: #22c55e;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+}
+
+.status-indicator.stopped {
+    background: #f59e0b;
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+}
+
+.status-indicator.error {
+    background: #ef4444;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.7);
+}
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #f59e0b;
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
 
 .container {
     max-width: 1600px;
@@ -42,7 +100,9 @@ header p {
     padding: 30px;
 }
 
-/* STATISTICS CARDS */
+/* =========================================
+   STATISTICS CARDS
+========================================= */
 
 .stats-container {
     display: grid;
@@ -62,12 +122,13 @@ header p {
 
 .stat-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.09);
 }
 
 .stat-card h3 {
     font-size: 14px;
     color: #64748b;
+    font-weight: 600;
 }
 
 .stat-card p {
@@ -77,25 +138,27 @@ header p {
     color: #0f172a;
 }
 
-/* SECTIONS */
+/* Individual card accents */
 
-.section {
-    background: white;
-    padding: 25px;
-    margin-bottom: 30px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+.stat-card:nth-child(1) {
+    border-left-color: #2563eb;
 }
 
-.section h2 {
-    font-size: 20px;
-    color: #0f172a;
-    margin-bottom: 20px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #e2e8f0;
+.stat-card:nth-child(2) {
+    border-left-color: #7c3aed;
 }
 
-/* CHARTS */
+.stat-card:nth-child(3) {
+    border-left-color: #dc2626;
+}
+
+.stat-card:nth-child(4) {
+    border-left-color: #d97706;
+}
+
+/* =========================================
+   CHARTS
+========================================= */
 
 .charts-container {
     display: grid;
@@ -112,7 +175,7 @@ header p {
 }
 
 .chart-card h2 {
-    font-size: 19px;
+    font-size: 18px;
     margin-bottom: 20px;
     color: #0f172a;
 }
@@ -121,17 +184,49 @@ header p {
     max-height: 300px;
 }
 
-/* TABLES */
+/* =========================================
+   GENERAL SECTIONS
+========================================= */
+
+.section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+}
+
+.section-heading {
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.section-heading h2 {
+    font-size: 20px;
+    color: #0f172a;
+    margin-bottom: 3px;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* =========================================
+   TABLES
+========================================= */
 
 .table-container {
     width: 100%;
     overflow-x: auto;
+    border-radius: 8px;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 650px;
+    min-width: 700px;
 }
 
 th,
@@ -146,14 +241,48 @@ td {
 th {
     background: #f1f5f9;
     color: #334155;
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+tbody tr:hover {
+    background: #eff6ff;
+}
+
+.loading-message,
+.empty-message,
+.error-message {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Event table formatting */
+
+#events-table td:nth-child(1) {
     font-weight: bold;
+    color: #2563eb;
 }
 
-tr:hover {
-    background: #f8fafc;
+#events-table td:nth-child(3) {
+    font-weight: 600;
 }
 
-/* SEVERITY INDICATORS */
+#events-table td:nth-child(5) {
+    font-family: monospace;
+    color: #334155;
+}
+
+/* =========================================
+   SEVERITY INDICATORS
+========================================= */
 
 .severity-high {
     color: #dc2626;
@@ -175,17 +304,41 @@ tr:hover {
     font-weight: bold;
 }
 
-/* INPUTS AND DROPDOWNS */
+/* =========================================
+   ALERT TABLE CONTROLS
+========================================= */
+
+#alerts-table td select {
+    width: 150px;
+    min-width: 130px;
+    padding: 9px;
+    font-size: 13px;
+}
+
+#alerts-table td button {
+    margin: 3px 2px;
+    min-width: 72px;
+    padding: 9px 12px;
+    font-size: 12px;
+}
+
+#alerts-table td:last-child {
+    white-space: nowrap;
+}
+
+/* =========================================
+   FORM ELEMENTS
+========================================= */
 
 select,
 input,
 textarea {
     width: 100%;
-    padding: 10px;
+    padding: 11px;
     border: 1px solid #cbd5e1;
     border-radius: 7px;
-    font-family: Arial, sans-serif;
-    font-size: 13px;
+    font-family: inherit;
+    font-size: 14px;
     background: white;
     color: #1e293b;
 }
@@ -198,25 +351,33 @@ textarea:focus {
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
-/* BUTTONS */
+/* =========================================
+   BUTTONS
+========================================= */
 
 button {
-    padding: 9px 14px;
+    padding: 10px 16px;
     background: #2563eb;
     color: white;
     border: none;
     border-radius: 6px;
     cursor: pointer;
-    font-size: 12px;
-    font-weight: bold;
-    transition: background 0.2s;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
 }
 
 button:hover {
     background: #1d4ed8;
 }
 
-/* ALERT INVESTIGATION FORM */
+button:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   ALERT INVESTIGATION FORM
+========================================= */
 
 #investigation-section {
     border-top: 4px solid #2563eb;
@@ -225,107 +386,7 @@ button:hover {
 #investigation-section label {
     display: block;
     font-size: 14px;
-    font-weight: bold;
-    color: #334155;
-    margin-bottom: 7px;
-}
-
-#investigation-section input,
-#investigation-section select,
-#investigation-section textarea {
-    margin-bottom: 18px;
-}
-
-#investigation-section textarea {
-    min-height: 100px;
-    resize: vertical;
-}
-
-#investigation-message {
-    margin-top: 12px;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 1000px) {
-    .stats-container {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .charts-container {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 600px) {
-    header {
-        padding: 22px;
-    }
-
-    header h1 {
-        font-size: 24px;
-    }
-
-    .container {
-        padding: 15px;
-    }
-
-    .stats-container {
-        grid-template-columns: 1fr;
-    }
-
-    .section,
-    .chart-card {
-        padding: 18px;
-    }
-}
-/* ALERT TABLE CONTROL IMPROVEMENTS */
-
-#alerts-table td select {
-    width: 150px;
-    min-width: 130px;
-    padding: 9px;
-    font-size: 13px;
-}
-
-#alerts-table td button {
-    margin: 3px 2px;
-    min-width: 72px;
-    padding: 10px 12px;
-    font-size: 12px;
-}
-
-#alerts-table td:last-child {
-    white-space: nowrap;
-}
-
-#alerts-table tr {
-    transition: background 0.2s ease;
-}
-
-#alerts-table tr:hover {
-    background: #eff6ff;
-}
-/* =================================
-   PROFESSIONAL INVESTIGATION FORM
-================================= */
-
-#investigation-section {
-    border-top: 4px solid #2563eb;
-    background: #ffffff;
-}
-
-#investigation-section h2 {
-    color: #0f172a;
-    font-size: 21px;
-}
-
-#investigation-section label {
-    display: block;
     font-weight: 600;
-    font-size: 14px;
     color: #334155;
     margin-bottom: 8px;
 }
@@ -333,23 +394,8 @@ button:hover {
 #investigation-section input,
 #investigation-section select,
 #investigation-section textarea {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 20px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
+    margin-bottom: 18px;
     background: #f8fafc;
-    font-size: 14px;
-    transition: border 0.2s, box-shadow 0.2s;
-}
-
-#investigation-section input:focus,
-#investigation-section select:focus,
-#investigation-section textarea:focus {
-    outline: none;
-    border-color: #2563eb;
-    background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
 #investigation-section textarea {
@@ -359,68 +405,30 @@ button:hover {
 
 #investigation-section button {
     padding: 12px 22px;
-    background: #2563eb;
-    border-radius: 7px;
     font-size: 14px;
-}
-
-#investigation-section button:hover {
-    background: #1d4ed8;
 }
 
 #investigation-message {
-    margin-top: 15px;
-    font-weight: 600;
+    margin-top: 12px;
     font-size: 14px;
-}
-/* =================================
-   SECURITY EVENTS TABLE ENHANCEMENT
-================================= */
-
-#events-table tr:hover {
-    background: #eff6ff;
-}
-
-#events-table td {
-    padding: 15px 14px;
-    font-size: 13px;
-}
-
-#events-table td:nth-child(1) {
-    font-weight: bold;
-    color: #2563eb;
-}
-
-#events-table td:nth-child(3) {
     font-weight: 600;
 }
 
-#events-table td:nth-child(4) {
-    color: #475569;
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
 }
 
-#events-table td:nth-child(5) {
-    font-family: monospace;
-    color: #334155;
-}
-
-/* Smooth table scrolling */
-
-.table-container {
-    overflow-x: auto;
-    border-radius: 8px;
-}
-
-/* Consistent table headers */
-
-table th {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-}
-/* =================================
-   RESPONSIVE DASHBOARD ENHANCEMENTS
-================================= */
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
 
 @media (max-width: 1024px) {
 
@@ -444,8 +452,13 @@ table th {
         padding: 22px;
     }
 
+    .header-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
     header h1 {
-        font-size: 25px;
+        font-size: 27px;
     }
 
     .container {
@@ -454,14 +467,6 @@ table th {
 
     .section {
         padding: 18px;
-    }
-
-    .table-container {
-        overflow-x: auto;
-    }
-
-    table {
-        min-width: 700px;
     }
 
 }
@@ -477,14 +482,14 @@ table th {
     }
 
     .stat-card p {
-        font-size: 26px;
+        font-size: 27px;
     }
 
     .chart-card {
         padding: 15px;
     }
 
-    .section h2 {
+    .section-heading h2 {
         font-size: 18px;
     }
 
@@ -492,4 +497,138 @@ table th {
         width: 100%;
     }
 
+}
+/* Alert Severity Styling */
+
+.severity-critical {
+    background: #fee2e2;
+    color: #b91c1c;
+    font-weight: bold;
+    text-align: center;
+}
+
+.severity-high {
+    background: #ffedd5;
+    color: #c2410c;
+    font-weight: bold;
+    text-align: center;
+}
+/* Alert Status Dropdown */
+
+.table-container select {
+    padding: 7px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #f8fafc;
+    color: #1e293b;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Alert Action Buttons */
+
+.table-container button {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 3px;
+}
+
+.table-container button:hover {
+    background: #1d4ed8;
+}
+/* Table Row Hover Effect */
+
+.table-container tbody tr {
+    transition: background 0.2s ease;
+}
+
+.table-container tbody tr:hover {
+    background: #eff6ff;
+}
+
+/* Table Header Styling */
+
+.table-container thead th {
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+/* Better Table Spacing */
+
+.table-container td {
+    vertical-align: middle;
+}
+/* ==========================================
+   MiniSIEM - Alert Badges and Messages
+========================================== */
+
+/* Critical Severity */
+
+.severity-critical {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+/* High Severity */
+
+.severity-high {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #ffedd5;
+    color: #c2410c;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+/* Medium Severity */
+
+.severity-medium {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+/* Low Severity */
+
+.severity-low {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #dcfce7;
+    color: #166534;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+/* Empty Table Messages */
+
+.empty-message {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-style: italic;
+}
+
+/* API Error Messages */
+
+.error-message {
+    text-align: center;
+    padding: 20px;
+    color: #dc2626;
+    font-weight: 600;
 }

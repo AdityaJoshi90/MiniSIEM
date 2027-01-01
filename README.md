@@ -2,25 +2,19 @@
 
 MiniSIEM is a Python-based Security Information and Event Management (SIEM) project designed to monitor authentication logs, identify suspicious login activities, generate security alerts, and support basic security incident investigation.
 
-The project demonstrates fundamental SOC (Security Operations Center) monitoring and threat detection concepts through a simulated security environment.
+The project demonstrates fundamental Security Operations Center (SOC) monitoring and threat detection concepts through a simulated security environment.
 
 ## Key Features
 
 - **Log Collection:** Monitors authentication log files for new security events.
 - **Log Parsing:** Extracts timestamps, usernames, event types, and source IP addresses.
-- **Threat Detection:** Uses six rule-based detection mechanisms to identify suspicious login behaviour.
-- **Alert Management:** Generates alerts with severity levels and investigation statuses.
+- **Threat Detection:** Implements six rule-based detection mechanisms to identify suspicious login behaviour.
+- **Alert Management:** Generates security alerts with severity levels and investigation statuses.
 - **Database Storage:** Stores security events and alerts using SQLite.
-- **REST API:** Provides backend endpoints using FastAPI.
-- **Security Dashboard:** Displays event statistics, alerts, charts, and investigation information.
+- **REST API:** Provides backend functionality through FastAPI endpoints.
+- **Security Dashboard:** Displays event statistics, security alerts, charts, and investigation information.
 - **Alert Investigation:** Supports analyst assignment, investigation notes, and resolution details.
-- **Event Cleanup:** Removes older events from the in-memory monitoring window.
-## Dashboard Preview
-
-The MiniSIEM dashboard provides a centralized view of security events,
-detected threats, alert severity, and investigation status.
-
-<!-- Add your dashboard screenshot here -->
+- **Event Cleanup:** Maintains a rolling in-memory monitoring window by removing older events.
 
 ## Threat Detection Rules
 
@@ -50,10 +44,18 @@ MiniSIEM/
 │
 ├── backend/
 │   ├── alerts/
+│   │   └── alert_manager.py
 │   ├── collectors/
+│   │   └── log_collector.py
 │   ├── database/
+│   │   └── db_manager.py
 │   ├── detectors/
+│   │   ├── rule_engine.py
+│   │   └── threat_detector.py
 │   ├── parser/
+│   │   └── log_parser.py
+│   ├── reports/
+│   │   └── report_generator.py
 │   ├── api.py
 │   └── main.py
 │
@@ -80,70 +82,72 @@ MiniSIEM/
 
 ## Installation and Setup
 
+### Prerequisites
+
+- Python 3.10 or later
+- Git
+- Visual Studio Code (recommended)
+
 ### 1. Clone the Repository
 
-```bash
+```powershell
 git clone https://github.com/AdityaJoshi90/MiniSIEM.git
 cd MiniSIEM
 ```
 
 ### 2. Create a Virtual Environment
 
-```bash
+```powershell
 python -m venv venv
 ```
 
-### 3. Activate the Environment
-
-Windows PowerShell:
+### 3. Install Dependencies
 
 ```powershell
-.\venv\Scripts\Activate.ps1
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### 4. Install Dependencies
+### 4. Start the Backend
 
-```bash
-pip install -r requirements.txt
+From the project root, run:
+
+```powershell
+.\venv\Scripts\python.exe -m uvicorn backend.api:app --reload
 ```
 
-### 5. Start the Backend
+The backend will be available at:
 
-```bash
-python -m uvicorn backend.api:app --reload
+- **Backend:** http://127.0.0.1:8000
+- **API Documentation:** http://127.0.0.1:8000/docs
+- **Health Check:** http://127.0.0.1:8000/api/health
+
+### 5. Start the Frontend
+
+Open a second terminal in the project root and run:
+
+```powershell
+.\venv\Scripts\python.exe -m http.server 5500
 ```
 
-Backend:
+Open the dashboard in your browser:
 
-`http://127.0.0.1:8000`
+http://127.0.0.1:5500/frontend/index.html
 
-API Documentation:
-
-`http://127.0.0.1:8000/docs`
-
-### 6. Start the Frontend
-
-Open another terminal in the project root:
-
-```bash
-python -m http.server 5500
-```
-
-Dashboard:
-
-`http://127.0.0.1:5500/frontend/index.html`
+Keep both terminal windows running while using the application.
 
 ## Testing
 
-Run the test modules from the project root:
+Run the following test modules from the project root:
 
-```bash
-python -m tests.test_parser
-python -m tests.test_detection
-python -m tests.test_advanced_detection
-python -m tests.test_event_cleanup
-python -m tests.test_database
+```powershell
+.\venv\Scripts\python.exe -m tests.test_parser
+.\venv\Scripts\python.exe -m tests.test_detection
+.\venv\Scripts\python.exe -m tests.test_advanced_detection
+.\venv\Scripts\python.exe -m tests.test_event_cleanup
+.\venv\Scripts\python.exe -m tests.test_database
 ```
+
+These tests cover log parsing, threat detection, event cleanup, and database operations.
 
 ## Learning Outcomes
 
@@ -153,15 +157,15 @@ This project demonstrates practical understanding of:
 - Authentication attack detection.
 - Rule-based threat detection.
 - Security alert generation and management.
-- REST API development.
-- Database integration.
-- Basic incident investigation workflows.
-- SOC monitoring concepts.
+- REST API development using FastAPI.
+- Database integration using SQLite.
+- Basic security incident investigation workflows.
+- Fundamental SOC monitoring concepts.
 
 ## Limitations
 
 - Uses synthetic authentication logs for demonstration.
-- Detection is based on predefined rules rather than machine learning.
+- Detection relies on predefined rules rather than machine learning.
 - Designed as an educational project, not a production-ready SIEM.
 - Does not currently integrate with enterprise log sources or external threat intelligence platforms.
 
@@ -169,7 +173,7 @@ This project demonstrates practical understanding of:
 
 - Integration with real system authentication logs.
 - IP reputation and threat intelligence integration.
-- Email or real-time alert notifications.
+- Email or real-time security alert notifications.
 - User authentication and role-based dashboard access.
 - Advanced detection rules and automated incident response.
 
@@ -181,4 +185,4 @@ Cybersecurity Enthusiast | Aspiring Security Analyst
 
 Developed MiniSIEM as a hands-on cybersecurity project to explore security monitoring, authentication attack detection, rule-based threat analysis, and SOC operations.
 
-**Technologies:** Python, FastAPI, SQLite, HTML, CSS, JavaScript.
+**Technologies:** Python, FastAPI, SQLite, HTML5, CSS3, JavaScript, Chart.js.

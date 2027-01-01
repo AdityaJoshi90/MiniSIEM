@@ -9,7 +9,83 @@ const API_URL = "http://127.0.0.1:8000/api";
 
 
 // ==========================================
-// 1. Load Dashboard Statistics
+// Helper: Display Table Messages
+// ==========================================
+
+function showTableMessage(table, message, colspan, type = "empty") {
+
+    table.innerHTML = "";
+
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = colspan;
+    cell.textContent = message;
+    cell.className = type === "error"
+        ? "error-message"
+        : "empty-message";
+
+    row.appendChild(cell);
+    table.appendChild(row);
+
+}
+
+
+// ==========================================
+// 1. Live Monitoring Status
+// ==========================================
+
+async function loadMonitoringStatus() {
+
+    const statusText = document.getElementById("monitor-status");
+    const indicator = document.querySelector(".status-indicator");
+
+    if (!statusText || !indicator) {
+        return;
+    }
+
+    try {
+
+        const response = await fetch(`${API_URL}/monitor/status`);
+
+        if (!response.ok) {
+            throw new Error("Unable to retrieve monitoring status.");
+        }
+
+        const data = await response.json();
+
+        if (data.monitoring) {
+
+            statusText.textContent = "Monitoring: RUNNING";
+
+            indicator.classList.remove("stopped", "error");
+            indicator.classList.add("running");
+
+        } else {
+
+            statusText.textContent = "Monitoring: STOPPED";
+
+            indicator.classList.remove("running", "error");
+            indicator.classList.add("stopped");
+
+        }
+
+    } catch (error) {
+
+        statusText.textContent = "Monitoring: UNAVAILABLE";
+
+        indicator.classList.remove("running", "stopped");
+        indicator.classList.add("error");
+
+        console.error("Monitoring status error:", error);
+
+    }
+
+}
+
+
+// ==========================================
+// 2. Load Dashboard Statistics
 // ==========================================
 
 async function loadStatistics() {
@@ -25,20 +101,25 @@ async function loadStatistics() {
         const data = await response.json();
 
         document.getElementById("total-events").textContent =
-            data.total_events;
+            data.total_events ?? 0;
 
         document.getElementById("total-alerts").textContent =
-            data.total_alerts;
+            data.total_alerts ?? 0;
 
         document.getElementById("high-alerts").textContent =
-            data.severity_breakdown.HIGH || 0;
+            data.severity_breakdown?.HIGH ?? 0;
 
         document.getElementById("open-alerts").textContent =
-            data.status_breakdown.OPEN || 0;
+            data.status_breakdown?.OPEN ?? 0;
 
     } catch (error) {
 
         console.error("Error loading statistics:", error);
+
+        document.getElementById("total-events").textContent = "—";
+        document.getElementById("total-alerts").textContent = "—";
+        document.getElementById("high-alerts").textContent = "—";
+        document.getElementById("open-alerts").textContent = "—";
 
     }
 
@@ -46,10 +127,12 @@ async function loadStatistics() {
 
 
 // ==========================================
-// 2. Load Security Alerts
+// 3. Load Security Alerts
 // ==========================================
 
 async function loadAlerts() {
+
+    const table = document.getElementById("alerts-table");
 
     try {
 
@@ -61,14 +144,19 @@ async function loadAlerts() {
 
         const alerts = await response.json();
 
-        const table = document.getElementById("alerts-table");
+        if (!Array.isArray(alerts)) {
+            throw new Error("Invalid security alerts response.");
+        }
 
         table.innerHTML = "";
 
         if (alerts.length === 0) {
 
-            table.innerHTML =
-                '<tr><td colspan="7">No alerts found.</td></tr>';
+            showTableMessage(
+                table,
+                "No security alerts found.",
+                7
+            );
 
             return;
         }
@@ -99,10 +187,14 @@ async function loadAlerts() {
 
             const severity = document.createElement("td");
 
-            severity.textContent = alert.severity;
+            const severityBadge = document.createElement("span");
 
-            severity.className =
-                `severity-${alert.severity.toLowerCase()}`;
+            severityBadge.textContent = alert.severity ?? "UNKNOWN";
+
+            severityBadge.className =
+                `severity-${String(alert.severity || "unknown").toLowerCase()}`;
+
+            severity.appendChild(severityBadge);
 
             row.appendChild(severity);
 
@@ -124,7 +216,7 @@ async function loadAlerts() {
 
             });
 
-            statusSelect.value = alert.status;
+            statusSelect.value = alert.status || "OPEN";
 
             status.appendChild(statusSelect);
 
@@ -180,13 +272,20 @@ async function loadAlerts() {
 
         console.error("Error loading alerts:", error);
 
+        showTableMessage(
+            table,
+            "Unable to load security alerts. Please check the backend connection.",
+            7,
+            "error"
+        );
+
     }
 
 }
 
 
 // ==========================================
-// 3. Update Alert Status
+// 4. Update Alert Status
 // ==========================================
 
 async function updateAlertStatus(alertId, newStatus) {
@@ -213,7 +312,7 @@ async function updateAlertStatus(alertId, newStatus) {
 
         alert(error.message);
 
-        console.error(error);
+        console.error("Alert update error:", error);
 
     }
 
@@ -221,7 +320,7 @@ async function updateAlertStatus(alertId, newStatus) {
 
 
 // ==========================================
-// 4. Open Alert Investigation Form
+// 5. Open Alert Investigation Form
 // ==========================================
 
 function openInvestigation(alert) {
@@ -252,7 +351,7 @@ function openInvestigation(alert) {
 
 
 // ==========================================
-// 5. Save Alert Investigation
+// 6. Save Alert Investigation
 // ==========================================
 
 async function saveInvestigation() {
@@ -283,6 +382,8 @@ async function saveInvestigation() {
         message.textContent =
             "Please select an alert using the Investigate button.";
 
+        message.style.color = "red";
+
         return;
 
     }
@@ -303,6 +404,8 @@ async function saveInvestigation() {
     try {
 
         message.textContent = "Saving investigation...";
+
+        message.style.color = "#2563eb";
 
         const response = await fetch(
             `${API_URL}/alerts/${alertId}/investigation?${parameters.toString()}`,
@@ -347,10 +450,12 @@ async function saveInvestigation() {
 
 
 // ==========================================
-// 6. Load Security Events
+// 7. Load Security Events
 // ==========================================
 
 async function loadEvents() {
+
+    const table = document.getElementById("events-table");
 
     try {
 
@@ -362,17 +467,21 @@ async function loadEvents() {
 
         const events = await response.json();
 
-        const table = document.getElementById("events-table");
+        if (!Array.isArray(events)) {
+            throw new Error("Invalid security events response.");
+        }
 
         table.innerHTML = "";
 
         if (events.length === 0) {
 
-            table.innerHTML =
-                '<tr><td colspan="5">No security events found.</td></tr>';
+            showTableMessage(
+                table,
+                "No security events found.",
+                5
+            );
 
             return;
-
         }
 
         events.forEach(event => {
@@ -403,13 +512,20 @@ async function loadEvents() {
 
         console.error("Error loading events:", error);
 
+        showTableMessage(
+            table,
+            "Unable to load security events. Please check the backend connection.",
+            5,
+            "error"
+        );
+
     }
 
 }
 
 
 // ==========================================
-// 7. Load Dashboard Charts
+// 8. Load Dashboard Charts
 // ==========================================
 
 async function loadCharts() {
@@ -422,6 +538,10 @@ async function loadCharts() {
 
         if (!statsResponse.ok || !eventsResponse.ok) {
             throw new Error("Unable to load chart information.");
+        }
+
+        if (typeof Chart === "undefined") {
+            throw new Error("Chart.js library is unavailable.");
         }
 
         const stats = await statsResponse.json();
@@ -438,9 +558,7 @@ async function loadCharts() {
         const severityValues = Object.values(severityData);
 
         if (severityChart) {
-
             severityChart.destroy();
-
         }
 
         const severityContext =
@@ -496,9 +614,7 @@ async function loadCharts() {
         });
 
         if (eventChart) {
-
             eventChart.destroy();
-
         }
 
         const eventContext =
@@ -560,19 +676,17 @@ async function loadCharts() {
 
 
 // ==========================================
-// 8. Initialize Dashboard
+// 9. Initialize Dashboard
 // ==========================================
 
 async function initializeDashboard() {
 
     await Promise.all([
 
+        loadMonitoringStatus(),
         loadStatistics(),
-
         loadAlerts(),
-
         loadEvents(),
-
         loadCharts()
 
     ]);
@@ -581,7 +695,7 @@ async function initializeDashboard() {
 
 
 // ==========================================
-// 9. Automatic Dashboard Refresh
+// 10. Automatic Dashboard Refresh
 // ==========================================
 
 initializeDashboard();
